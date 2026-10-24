@@ -1,0 +1,1 @@
+DESCRIPTION = {'fr': 'Calibrer une confiance monotone en séparant calibration et évaluation', 'en': 'Calibrate monotone confidence with separate calibration and evaluation', 'es': 'Calibrar confianza monótona separando calibración y evaluación'}
