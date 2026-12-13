@@ -72,3 +72,12 @@ Pruebas de dominio, casos límite e interfaz FR/EN/ES. CI prueba Python 3.11/3.1
 ## Sources / Fuentes
 
 - https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.isotonic_regression.html
+
+
+## Mise à jour / Update / Actualización
+
+Le rapport compte les scores de validation strictement hors de la plage de calibration où les prédictions sont ramenées aux bornes.
+
+Count evaluation scores outside the calibration range. The existing endpoint clamping policy is preserved.
+
+Contar puntuaciones de evaluación fuera del rango de calibración. Se conserva la política de limitar a los extremos.
