@@ -19,4 +19,8 @@ def run(data):
  def transform(x):return fitted[max(0,bisect.bisect_right(xs,x)-1)]
  outputs=[{'id':r['id'],'original_score':r['score'],'calibrated_probability':transform(r['score'])}for r in evaluation];weight=math.fsum(r.get('weight',1)for r in evaluation)
  before=math.fsum(r.get('weight',1)*(r['score']-r['label'])**2 for r in evaluation)/weight if weight else None;after=math.fsum(r.get('weight',1)*(o['calibrated_probability']-r['label'])**2 for r,o in zip(evaluation,outputs))/weight if weight else None
- return {'fitted_scores':[{'score':x,'probability':p}for x,p in zip(xs,fitted)],'evaluation':outputs,'heldout_weighted_brier_before':before,'heldout_weighted_brier_after':after,'transform_policy':'right_continuous_step_between_calibration_scores_clamped_at_endpoints','model':'weighted_pool_adjacent_violators_fit_only_on_calibration_no_quality_guarantee'}
+ outside = {'below_calibration':0,'above_calibration':0}
+ for row in evaluation:
+  outside['below_calibration'] += row['score'] < xs[0]
+  outside['above_calibration'] += row['score'] > xs[-1]
+ return {'outside_calibration_counts':outside,'fitted_scores':[{'score':x,'probability':p}for x,p in zip(xs,fitted)],'evaluation':outputs,'heldout_weighted_brier_before':before,'heldout_weighted_brier_after':after,'transform_policy':'right_continuous_step_between_calibration_scores_clamped_at_endpoints','model':'weighted_pool_adjacent_violators_fit_only_on_calibration_no_quality_guarantee'}
